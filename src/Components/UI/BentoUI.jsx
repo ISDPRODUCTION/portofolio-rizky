@@ -186,42 +186,47 @@ export default function BentoUI({ onPageChange }) {
             </div>
 
             {/* ----------------- HALAMAN 3: PROYEK (PAGE 3: PROJECTS) ----------------- */}
-            <div ref={projectsRef} className="absolute top-0 left-0 w-screen h-screen flex flex-col justify-center px-6 md:px-16 lg:px-24 origin-center opacity-0 pointer-events-none">
-                <div className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mt-[10vh] md:mt-0 pointer-events-auto">
-                    <div className="col-span-1 md:col-span-2 lg:col-span-3 mb-1 md:mb-2 text-center md:text-left">
+            <div ref={projectsRef} className="absolute top-0 left-0 w-screen h-screen flex flex-col justify-start md:justify-center px-6 md:px-16 lg:px-24 origin-center opacity-0 pointer-events-none pt-[12vh] md:pt-0">
+                <div className="w-full max-w-6xl mx-auto flex flex-col h-[80vh] md:h-auto pointer-events-auto">
+                    
+                    <div className="mb-4 text-center md:text-left shrink-0">
                         <h2 className="text-3xl md:text-5xl font-black text-white mb-1 font-['Bebas_Neue'] tracking-wide">Featured Work</h2>
                         <p className="text-slate-400 font-medium text-xs md:text-sm">A selection of my recent developments.</p>
                     </div>
 
-                    {/* Hanya Tampilkan 2 proyek di HP, semua proyek di Desktop */}
-                    {portfolioData.projects.map((project, index) => (
-                        <a 
-                            key={project.id}
-                            href={project.link}
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            className={`bg-gradient-to-b from-[#111]/90 to-[#0a0a0a]/90 backdrop-blur-md p-3 md:p-4 rounded-3xl shadow-lg border border-slate-800/50 flex flex-col justify-between cursor-pointer group transform transition-all duration-300 hover:-translate-y-2 hover:shadow-violet-500/20 hover:border-violet-500/30 ${index > 1 ? 'hidden lg:flex' : 'flex'}`}
-                        >
-                            <div className="aspect-[16/9] md:aspect-[4/3] rounded-2xl mb-3 md:mb-5 flex items-center justify-center overflow-hidden relative transition-colors duration-500" style={{ backgroundColor: `${project.color}15` }}>
-                                <img src={project.image} alt={project.title} className="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-all duration-500 group-hover:scale-110" />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-40 transition-opacity duration-300"></div>
-                            </div>
-                            <div className="px-2 md:px-3 pb-1 md:pb-2">
-                                <div className="flex justify-between items-start mb-1 md:mb-2">
-                                    <h3 className="text-base md:text-xl font-bold text-white group-hover:text-violet-400 transition-colors line-clamp-1 pr-2">{project.title}</h3>
-                                    <ExternalLink className="w-3 h-3 md:w-4 md:h-4 text-slate-500 group-hover:text-violet-400 opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                                </div>
-                                <p className="text-slate-400 font-medium text-[10px] md:text-xs lg:text-sm line-clamp-2 mb-2 md:mb-4 leading-relaxed">{project.description}</p>
-                                <div className="flex gap-1 md:gap-2 flex-wrap">
-                                     {project.tags.map(tag => (
-                                        <span key={tag} className="px-2 md:px-2.5 py-0.5 md:py-1 bg-slate-800/80 rounded-md text-[8px] md:text-[10px] font-bold uppercase tracking-wider text-slate-300 border border-slate-700/50">
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        </a>
-                    ))}
+                    {/* Container Proyek yang Bisa Di-scroll di HP */}
+                    <div className="flex-1 overflow-y-auto overflow-x-hidden md:overflow-visible pr-2 md:pr-0 pb-4 md:pb-0 scrollbar-thin scrollbar-thumb-violet-500/50 scrollbar-track-transparent">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                            {portfolioData.projects.map((project) => (
+                                <a 
+                                    key={project.id}
+                                    href={project.link}
+                                    target="_blank" 
+                                    rel="noopener noreferrer" 
+                                    className="bg-gradient-to-b from-[#111]/90 to-[#0a0a0a]/90 backdrop-blur-md p-3 md:p-4 rounded-3xl shadow-lg border border-slate-800/50 flex flex-col justify-between cursor-pointer group transform transition-all duration-300 hover:-translate-y-2 hover:shadow-violet-500/20 hover:border-violet-500/30"
+                                >
+                                    <div className="aspect-[16/9] md:aspect-[4/3] rounded-2xl mb-3 md:mb-5 flex items-center justify-center overflow-hidden relative transition-colors duration-500" style={{ backgroundColor: `${project.color}15` }}>
+                                        <img src={project.image} alt={project.title} className="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-all duration-500 group-hover:scale-110" />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-40 transition-opacity duration-300"></div>
+                                    </div>
+                                    <div className="px-2 md:px-3 pb-1 md:pb-2">
+                                        <div className="flex justify-between items-start mb-1 md:mb-2">
+                                            <h3 className="text-base md:text-xl font-bold text-white group-hover:text-violet-400 transition-colors line-clamp-1 pr-2">{project.title}</h3>
+                                            <ExternalLink className="w-3 h-3 md:w-4 md:h-4 text-slate-500 group-hover:text-violet-400 opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                                        </div>
+                                        <p className="text-slate-400 font-medium text-[10px] md:text-xs lg:text-sm line-clamp-2 mb-2 md:mb-4 leading-relaxed">{project.description}</p>
+                                        <div className="flex gap-1 md:gap-2 flex-wrap">
+                                             {project.tags.map(tag => (
+                                                <span key={tag} className="px-2 md:px-2.5 py-0.5 md:py-1 bg-slate-800/80 rounded-md text-[8px] md:text-[10px] font-bold uppercase tracking-wider text-slate-300 border border-slate-700/50">
+                                                    {tag}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </a>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
 
