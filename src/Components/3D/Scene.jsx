@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { useScroll, Float, Text } from '@react-three/drei';
+import { useScroll, Float, Text, Edges } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { MathUtils } from 'three';
@@ -73,13 +73,29 @@ function FloatingScreen() {
                 {/* Monitor / Laptop Base */}
                 <mesh castShadow receiveShadow position={[0, 0, 0]}>
                     <boxGeometry args={[3.2, 2.2, 0.2]} />
-                    <meshStandardMaterial color="#1e293b" roughness={0.4} metalness={0.6} />
+                    <meshStandardMaterial color="#0f172a" roughness={0.2} metalness={0.8} />
+                    <Edges 
+                        linewidth={2} 
+                        scale={1.01} 
+                        threshold={15} 
+                        color="#ffffff" 
+                        transparent 
+                        opacity={0.3} 
+                    />
                 </mesh>
 
                 {/* Inner Screen Bezel */}
                 <mesh position={[0, 0, 0.11]}>
                     <boxGeometry args={[3.0, 2.0, 0.02]} />
-                    <meshStandardMaterial color="#0f172a" roughness={0.8} />
+                    <meshStandardMaterial color="#020617" roughness={0.9} />
+                    <Edges 
+                        linewidth={1} 
+                        scale={1.01} 
+                        threshold={15} 
+                        color="#ffffff" 
+                        transparent 
+                        opacity={0.1} 
+                    />
                 </mesh>
 
                 {/* The glowing screen display */}
@@ -108,13 +124,29 @@ function FloatingScreen() {
                 {/* Keyboard / Base Stand */}
                 <mesh castShadow receiveShadow position={[0, -1.2, 0.8]} rotation={[-Math.PI / 2 + 0.2, 0, 0]}>
                     <boxGeometry args={[3.2, 2, 0.1]} />
-                    <meshStandardMaterial color="#1e293b" roughness={0.5} metalness={0.5} />
+                    <meshStandardMaterial color="#0f172a" roughness={0.3} metalness={0.7} />
+                    <Edges 
+                        linewidth={2} 
+                        scale={1.01} 
+                        threshold={15} 
+                        color="#ffffff" 
+                        transparent 
+                        opacity={0.3} 
+                    />
                 </mesh>
 
                 {/* Keyboard keys placeholder */}
                 <mesh position={[0, -1.15, 0.8]} rotation={[-Math.PI / 2 + 0.2, 0, 0]}>
                     <boxGeometry args={[2.8, 1.2, 0.02]} />
-                    <meshStandardMaterial color="#334155" roughness={0.9} />
+                    <meshStandardMaterial color="#1e293b" roughness={0.9} />
+                    <Edges 
+                        linewidth={1} 
+                        scale={1.01} 
+                        threshold={15} 
+                        color="#ffffff" 
+                        transparent 
+                        opacity={0.15} 
+                    />
                 </mesh>
 
             </group>
